@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch Example</title>
+</head>
+<body>
+  <button id="colorBtn">Змінити колір</button>
+  <div id="clickCounter">Кліків: 0</div>
+  <hr>
+  <input type="text" id="textInput" placeholder="Введіть текст і натисніть Enter">
+  <ul id="textList"></ul>
+  <hr>
+  <img id="hoverImg" src="https://placehold.jp/150x150.png" 
+       data-alt="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeo0-PC8PaMAXtZP0YtSsaVH5qvCRmwyeJVA&s" alt="image">
+  <hr>
+  <form id="myForm">
+    <input type="text" id="formInput" placeholder="Введіть щось">
+    <button type="submit">Перевірити</button>
+  </form>
+  <div id="formMessage"></div>
+  <script>
+    const colorBtn = document.getElementById('colorBtn');
+    const clickCounter = document.getElementById('clickCounter');
+    let clicks = 0;
+
+    function getRandomColor() {
+      return '#' + Math.floor(Math.random()*16777215).toString(16);
+    }
+    colorBtn.addEventListener('click', () => {
+      document.body.style.backgroundColor = getRandomColor();
+      clicks++;
+      clickCounter.textContent = "Кліків: " + clicks;
+    });
+    const textInput = document.getElementById('textInput');
+    const textList = document.getElementById('textList');
+    textInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (textInput.value.trim() !== "") {
+          const li = document.createElement('li');
+          li.textContent = textInput.value;
+          textList.appendChild(li);
+          textInput.value = "";
+        }
+      }
+    });
+    const hoverImg = document.getElementById('hoverImg');
+    const originalSrc = hoverImg.src;
+    const altSrc = hoverImg.dataset.alt;
+    hoverImg.addEventListener('mouseover', () => {
+      hoverImg.src = altSrc;
+    });
+    hoverImg.addEventListener('mouseout', () => {
+      hoverImg.src = originalSrc;
+    });
+    const myForm = document.getElementById('myForm');
+    const formInput = document.getElementById('formInput');
+    const formMessage = document.getElementById('formMessage');
+    myForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (formInput.value.trim() === "") {
+        formMessage.textContent = "Поле не заповнене!";
+        document.body.style.backgroundColor = "";
+      } else {
+        formMessage.textContent = "Поле заповнене!";
+        document.body.style.backgroundColor = "green";
+      }
+    });
+  </script>
+</body>
+
+</html>
